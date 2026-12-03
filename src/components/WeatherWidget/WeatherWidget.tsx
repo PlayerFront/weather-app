@@ -5,6 +5,9 @@ import { buildWeatherUrl, type WeatherQuery } from "../../utils/buildWeatherUrl"
 import type { CurrentWeatherResponse } from "../../types/weather"
 import { getTheme } from '../../utils/getTheme'
 import { WeatherCard } from "../WeatherCard/WeatherCard"
+import { buildForecastUrl } from '../../utils/buildForecastUrl';
+import type { ForecastResponse } from '../../types/forecast';
+import { WeatherHourly } from "../WeatherHourly/WeatherHourly"
 import './WeatherWidget.css'
 
 export function WeatherWidget() {
@@ -54,6 +57,9 @@ export function WeatherWidget() {
     else if (geo.error) statusMessage = geo.error
     else if (loading) statusMessage = 'Loading weather...'
     else if (error) statusMessage = `Error: ${error}`
+
+    const forecastUrl = buildForecastUrl(query);
+const { data: forecastData } = useFetch<ForecastResponse>(forecastUrl);
 
     return (
         <div className={`weather-app theme-${theme}`}>
@@ -110,7 +116,7 @@ export function WeatherWidget() {
             )}
 
             {data  && <WeatherCard data={data} />}
-            {/* Временное явление fakeData для заглушки из-за отсутствия интернета */}
+            {forecastData?.list && <WeatherHourly data={forecastData} />}
         </div>
     )
 }

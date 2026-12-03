@@ -23,3 +23,13 @@ export function formatCountry(code: string | undefined): string {
         return code
     }
 }
+
+export function formatHour(timestamp: number, index: number): string {
+    if (index === 0) return 'Now'
+
+    const date = new Date(timestamp * 1000)
+    const hours = date.getHours()
+    const ampm = hours >= 12 ? 'PM' : 'AM'
+    const hour12 = hours % 12 || 12
+    return `${hour12} ${ampm}`
+}
