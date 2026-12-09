@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { formatDate, formatTime, formatCountry } from "./formatters"
+import { formatDate, formatTime, formatCountry } from "../formatters"
 
 describe('formatters', () => {
     describe('formatDate', () => {

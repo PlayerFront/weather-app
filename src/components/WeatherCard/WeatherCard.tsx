@@ -2,6 +2,7 @@ import type { CurrentWeatherResponse } from "../../types/weather";
 import { formatCountry, formatDate, formatTime } from "../../utils/formatters";
 import { getWeatherLabel } from "../../utils/getWeatherLabel";
 import { WeatherIcon } from "../WeatherIcon/WeatherIcon";
+import { getSunEvent } from "../../utils/getSunEvent";
 import './WeatherCard.css'
 
 interface WeatherCardProps {
@@ -9,6 +10,7 @@ interface WeatherCardProps {
 }
 
 export function WeatherCard({ data }: WeatherCardProps) {
+    const sunEvent = getSunEvent(data.dt, data.sys.sunrise, data.sys.sunset)
     return (
         <div className="weather-card">
             <button className="weather-card__dropdown">
@@ -49,9 +51,10 @@ export function WeatherCard({ data }: WeatherCardProps) {
             <div className="weather-card__footer-info">
                 <span>Feels like {Math.round(data.main.feels_like)}°</span>
                 <span className="weather-card__separator">|</span>
-                <span>Sunset 
+                <span>
+                    {sunEvent.label}
                     {' '}
-                    {formatTime(data.sys.sunset)}
+                    {formatTime(sunEvent.time)}
                 </span>
             </div>
         </div>

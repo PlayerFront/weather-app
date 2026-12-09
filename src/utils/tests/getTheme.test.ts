@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { getTheme } from './getTheme'
+import { getTheme } from '../getTheme'
 
 describe('getTheme', () => {
     it('Возвращается тема из группы cloudy для clouds', () => {
