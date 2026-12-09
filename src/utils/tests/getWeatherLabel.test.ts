@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { getWeatherLabel } from "./getWeatherLabel"
+import { getWeatherLabel } from "../getWeatherLabel"
 
 describe('getWeatherLabel', () => {
     it('Возвращается Sunny для clear', () => {

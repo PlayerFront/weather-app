@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { buildForecastUrl } from "./buildForecastUrl";
+import { buildForecastUrl } from "../buildForecastUrl";
 
 describe('buildForecastUrl', () => {
     beforeEach(() => {

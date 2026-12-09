@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { interpolateHourly } from "./interpolateHourly";
-import type { ForecastListItem } from "../types/forecast";
+import { interpolateHourly } from "../interpolateHourly";
+import type { ForecastListItem } from "../../types/forecast";
 
 const mockList: ForecastListItem[] = [
     { dt: 1000000, main: { temp: 10, feels_like: 8, temp_min: 9, temp_max: 11 }, weather: [{ main: 'Clouds', description: 'cloudy', icon: '01d', id: 1 }], dt_txt: '' },
