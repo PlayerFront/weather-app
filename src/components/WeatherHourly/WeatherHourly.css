@@ -1,5 +1,7 @@
 .weather-hourly {
     width: 100%;
+    max-width: 360px;
+    min-height: 193px;
     background: var(--hourly-bg);
     backdrop-filter: blur(var(--hourly-blur, 20px));
     -webkit-backdrop-filter: blur(var(--hourly-blur, 20px));

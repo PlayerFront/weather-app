@@ -11,7 +11,7 @@ export function buildForecastUrl(query: WeatherQuery | null): string | null {
         units: 'metric',
         lang: 'en',
         appid: apiKey,
-        cnt: '8',
+        cnt: '10',
     })
 
     if('city' in query) {
