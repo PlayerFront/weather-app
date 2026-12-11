@@ -24,12 +24,21 @@ export function formatCountry(code: string | undefined): string {
     }
 }
 
-export function formatHour(timestamp: number, index: number): string {
-    if (index === 0) return 'Now'
+export function formatHour(timestamp: number, timezoneOffset: number): string {
+  const date = new Date((timestamp + timezoneOffset) * 1000);
 
-    const date = new Date(timestamp * 1000)
-    const hours = date.getHours()
-    const ampm = hours >= 12 ? 'PM' : 'AM'
-    const hour12 = hours % 12 || 12
-    return `${hour12} ${ampm}`
+  const hours = date.getUTCHours();
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  const hour12 = hours % 12 || 12;
+  
+  return `${hour12} ${ampm}`;
 }
+// export function formatHour(timestamp: number, index: number): string {
+//     if (index === 0) return 'Now'
+
+//     const date = new Date(timestamp * 1000)
+//     const hours = date.getHours()
+//     const ampm = hours >= 12 ? 'PM' : 'AM'
+//     const hour12 = hours % 12 || 12
+//     return `${hour12} ${ampm}`
+// }
