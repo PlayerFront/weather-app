@@ -5,9 +5,11 @@ import { buildWeatherUrl, type WeatherQuery } from "../../utils/buildWeatherUrl"
 import type { CurrentWeatherResponse } from "../../types/weather"
 import { getTheme } from '../../utils/getTheme'
 import { WeatherCard } from "../WeatherCard/WeatherCard"
-import { buildForecastUrl } from '../../utils/buildForecastUrl';
-import type { ForecastResponse } from '../../types/forecast';
+import { buildForecastUrl } from '../../utils/buildForecastUrl'
+import type { ForecastResponse } from '../../types/forecast'
 import { WeatherHourly } from "../WeatherHourly/WeatherHourly"
+import { useDebounce } from "../../hooks/useDebounce"
+import { useCitySearch } from "../../hooks/useCitySearch"
 import './WeatherWidget.css'
 
 export function WeatherWidget() {
@@ -15,10 +17,18 @@ export function WeatherWidget() {
     const [cityInput, setCityInput] = useState('')
     const [submittedCity, setSubmittedCity] = useState<string | null>(null)
     const [activeSource, setActiveSource] = useState<'geo' | 'city' | null>(null)
+    const [selectedCityCoords, setSelectedCityCoords] = useState<{ lat: number; lon: number } | null>(null)
+
+    const debouncedCity = useDebounce(cityInput, 300)
+
+    const { cities } = useCitySearch(debouncedCity)
 
     const query: WeatherQuery | null = useMemo(() => {
         if (activeSource === 'geo' && geo.coords) {
             return { lat: geo.coords.lat, lon: geo.coords.lon }
+        }
+        if (activeSource === 'city' && selectedCityCoords) {
+            return { lat: selectedCityCoords.lat, lon: selectedCityCoords.lon };
         }
         if (activeSource === 'city' && submittedCity) {
             return { city: submittedCity }
@@ -27,7 +37,7 @@ export function WeatherWidget() {
             return { lat: geo.coords.lat, lon: geo.coords.lon };
         }
         return null
-    }, [activeSource, geo.coords, submittedCity])
+    }, [activeSource, geo.coords, selectedCityCoords, submittedCity])
 
     const url = buildWeatherUrl(query)
     const { data, loading, error } = useFetch<CurrentWeatherResponse>(url)
@@ -43,9 +53,17 @@ export function WeatherWidget() {
         if (trimmed) {
             setSubmittedCity(trimmed)
             setActiveSource('city')
+            setSelectedCityCoords(null)
             setCityInput('')
         }
     }
+
+    const handleCitySelect = (city: { lat: number; lon: number }) => {
+        setSelectedCityCoords({ lat: city.lat, lon: city.lon });
+        setActiveSource('city');
+        setSubmittedCity(null);
+        setCityInput('');
+    };
 
     const theme = useMemo(() => {
         if (!data) return 'cloudy-1'
@@ -59,7 +77,7 @@ export function WeatherWidget() {
     else if (error) statusMessage = `Error: ${error}`
 
     const forecastUrl = buildForecastUrl(query);
-const { data: forecastData } = useFetch<ForecastResponse>(forecastUrl);
+    const { data: forecastData } = useFetch<ForecastResponse>(forecastUrl);
 
     return (
         <div className={`weather-app theme-${theme}`}>
@@ -85,7 +103,7 @@ const { data: forecastData } = useFetch<ForecastResponse>(forecastUrl);
                         </svg>
                     )}
                 </button>
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit} className="weather-controls__form">
                     <input
                         type="text"
                         value={cityInput}
@@ -93,6 +111,18 @@ const { data: forecastData } = useFetch<ForecastResponse>(forecastUrl);
                         placeholder="City"
                         className="weather-input"
                     />
+                    {cities.length > 0 && cityInput.length >= 2 && (
+                        <ul className="weather-controls__suggestions">
+                            {cities.map((city, index) => (
+                                <li
+                                    key={`${city.lat}-${city.lon}-${index}`}
+                                    onClick={() => handleCitySelect(city)}
+                                >
+                                    {city.name}, {city.country}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </form>
             </div>
             {statusMessage && <p className="weather-status">{statusMessage}</p>}
@@ -115,7 +145,7 @@ const { data: forecastData } = useFetch<ForecastResponse>(forecastUrl);
                 </p>
             )}
 
-            {data  && <WeatherCard data={data} />}
+            {data && <WeatherCard data={data} />}
             {forecastData?.list && <WeatherHourly data={forecastData} />}
         </div>
     )

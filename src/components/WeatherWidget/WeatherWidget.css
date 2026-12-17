@@ -18,9 +18,44 @@
   margin: 0 auto;
 }
 
-.weather-controls form {
+.weather-controls__suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--hourly-bg);
+  backdrop-filter: blur(var(--hourly-blur, 20px));
+  -webkit-backdrop-filter: blur(var(--hourly-blur, 20px));
+  border-radius: 25px;
+  overflow: hidden;
+  list-style: none;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  margin: 4px 0 0;
+  padding: 20px;
+ 
+}
+
+.weather-controls__suggestions li {
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--card-text-color);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.weather-controls__suggestions li:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.weather-controls__suggestions li:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.weather-controls__form {
   flex: 1;
   display: flex;
+  position: relative;
 }
 
 .weather-controls input {
