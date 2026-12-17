@@ -10,10 +10,10 @@ describe('buildForecastUrl', () => {
         expect(buildForecastUrl(null)).toBeNull()
     })
 
-    it('Строит URL по городу и содержит cnt=8', () => {
+    it('Строит URL по городу и содержит cnt=10', () => {
         const url = buildForecastUrl({ city: 'London'})
         expect(url).toContain('q=London')
-        expect(url).toContain('cnt=8')
+        expect(url).toContain('cnt=10')
     })
 
     it('Строит URL по координатам', () => {

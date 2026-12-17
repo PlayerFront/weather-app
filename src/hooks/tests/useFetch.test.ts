@@ -1,8 +1,8 @@
 import { renderHook, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { useFetch } from './useFetch'
-import { mockWeatherResponse } from '../test/fixtures/weather'
-import type { CurrentWeatherResponse } from '../types/weather'
+import { useFetch } from '../useFetch'
+import { mockWeatherResponse } from '../../test/fixtures/weather'
+import type { CurrentWeatherResponse } from '../../types/weather'
 
 describe('useFetch', () => {
     beforeEach(() => {
