@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import type { ZodType } from 'zod';
 
 
 interface UseFetchResult<T> {
@@ -7,7 +8,10 @@ interface UseFetchResult<T> {
     error: string | null
 }
 
-export function useFetch<T>(url: string | null): UseFetchResult<T> {
+export function useFetch<T>(
+    url: string | null,
+    schema?: ZodType<T>
+): UseFetchResult<T> {
     const [data, setData] = useState<T | null>(null)
     const [loading, setLoading] = useState<boolean>(false)
     const [error, setError] = useState<string | null>(null)
@@ -36,7 +40,15 @@ export function useFetch<T>(url: string | null): UseFetchResult<T> {
                 }
 
                 const json: T = await response.json()
-                setData(json)
+                if (schema) {
+                    const parsed = schema.safeParse(json)
+                    if (!parsed.success) {
+                        throw new Error ('Invalid API response')
+                    }
+                    setData(parsed.data)
+                } else {
+                    setData(json)
+                }
             } catch (err) {
                 if (err instanceof DOMException && err.name === 'AbortError') {
                     return
@@ -55,7 +67,7 @@ export function useFetch<T>(url: string | null): UseFetchResult<T> {
             controller.abort()
         }
 
-    }, [url])
+    }, [url, schema])
 
     return { data, loading, error }
 }
