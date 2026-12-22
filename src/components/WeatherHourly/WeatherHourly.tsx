@@ -1,5 +1,4 @@
-import type { ForecastResponse } from "../../types/forecast"
-// import { interpolateHourly } from "../../utils/interpolateHourly"
+import type { ForecastResponse } from '../../schemas/weatherSchemas';
 import { formatHour } from "../../utils/formatters"
 import { WeatherIcon } from "../WeatherIcon/WeatherIcon"
 import './WeatherHourly.css'

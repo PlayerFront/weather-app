@@ -2,11 +2,10 @@ import { useState, useMemo } from "react"
 import { useFetch } from "../../hooks/useFetch"
 import { useGeolocation } from "../../hooks/useGeolocation"
 import { buildWeatherUrl, type WeatherQuery } from "../../utils/buildWeatherUrl"
-import type { CurrentWeatherResponse } from "../../types/weather"
 import { getTheme } from '../../utils/getTheme'
 import { WeatherCard } from "../WeatherCard/WeatherCard"
 import { buildForecastUrl } from '../../utils/buildForecastUrl'
-import type { ForecastResponse } from '../../types/forecast'
+import { CurrentWeatherSchema, ForecastSchema, type CurrentWeatherResponse, type ForecastResponse } from '../../schemas/weatherSchemas';
 import { WeatherHourly } from "../WeatherHourly/WeatherHourly"
 import { useDebounce } from "../../hooks/useDebounce"
 import { useCitySearch } from "../../hooks/useCitySearch"
@@ -40,7 +39,7 @@ export function WeatherWidget() {
     }, [activeSource, geo.coords, selectedCityCoords, submittedCity])
 
     const url = buildWeatherUrl(query)
-    const { data, loading, error } = useFetch<CurrentWeatherResponse>(url)
+    const { data, loading, error } = useFetch<CurrentWeatherResponse>(url, CurrentWeatherSchema)
 
     const handleGeoClick = () => {
         setActiveSource('geo')
@@ -59,10 +58,10 @@ export function WeatherWidget() {
     }
 
     const handleCitySelect = (city: { lat: number; lon: number }) => {
-        setSelectedCityCoords({ lat: city.lat, lon: city.lon });
-        setActiveSource('city');
-        setSubmittedCity(null);
-        setCityInput('');
+        setSelectedCityCoords({ lat: city.lat, lon: city.lon })
+        setActiveSource('city')
+        setSubmittedCity(null)
+        setCityInput('')
     };
 
     const theme = useMemo(() => {
@@ -76,8 +75,8 @@ export function WeatherWidget() {
     else if (loading) statusMessage = 'Loading weather...'
     else if (error) statusMessage = `Error: ${error}`
 
-    const forecastUrl = buildForecastUrl(query);
-    const { data: forecastData } = useFetch<ForecastResponse>(forecastUrl);
+    const forecastUrl = buildForecastUrl(query)
+    const { data: forecastData } =  useFetch<ForecastResponse>(forecastUrl, ForecastSchema)
 
     return (
         <div className={`weather-app theme-${theme}`}>
