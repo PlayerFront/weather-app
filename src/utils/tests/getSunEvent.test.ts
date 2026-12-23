@@ -7,10 +7,10 @@ describe('getSunEvent', () => {
     })
 
     it('Показывает Sunrise если сейчас ночь или время после заката', () => {
-        expect(getSunEvent(2000, 500, 1500)).toEqual({ label: 'Sunrise', time: 500 })
-    })
-
-    it('Показывает Sunrise если сейчас ночь до восхода', () => {
         expect(getSunEvent(100, 500, 1500)).toEqual({ label: 'Sunrise', time: 500 })
     })
+
+    it('показывает Sunset, если сейчас после заката, но день не прошёл', () => {
+        expect(getSunEvent(2000, 500, 1500)).toEqual({ label: 'Sunset', time: 1500 });
+    });
 })
