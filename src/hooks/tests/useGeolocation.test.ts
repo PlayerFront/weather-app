@@ -31,7 +31,7 @@ describe('useGeolocation', () => {
 
         act(() => {
             result.current.requestLocation()
-        }) 
+        })
 
         expect(result.current.coords).toEqual({ lat: 55.75, lon: 37.62 })
         expect(result.current.error).toBeNull()
@@ -76,5 +76,25 @@ describe('useGeolocation', () => {
         })
 
         expect(result.current.error).toBe('Location request timed out')
+    })
+
+    it('Возвращает ошибку при невалидных координатах', () => {
+        const getCurrentPosition = vi.fn((success) => {
+            success({ coords: { latitude: NaN, longitude: 37.62 } })
+        })
+
+        vi.stubGlobal('navigator', {
+            ...navigator,
+            geolocation: { getCurrentPosition },
+        })
+
+        const { result } = renderHook(() => useGeolocation())
+
+        act(() => {
+            result.current.requestLocation()
+        })
+
+        expect(result.current.error).toBe('Invalid coordinates')
+        expect(result.current.coords).toBeNull()
     })
 })

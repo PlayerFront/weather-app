@@ -10,6 +10,10 @@ describe('buildWeatherUrl', () => {
         expect(buildWeatherUrl(null)).toBeNull()
     })
 
+    it('возвращает null при пустом city', () => {
+        expect(buildWeatherUrl({ city: '   ' })).toBeNull()
+    })
+
     it('Строит URL по городу', () => {
         const url = buildWeatherUrl({ city: 'London' })
         expect(url).toContain('q=London')

@@ -28,10 +28,13 @@ export function useGeolocation(): UseGeolocationResult {
 
         navigator.geolocation.getCurrentPosition(
             (position) => {
-                setCoords({
-                    lat: position.coords.latitude,
-                    lon: position.coords.longitude,
-                })
+                const lat = position.coords.latitude
+                const lon = position.coords.longitude
+                if (Number.isFinite(lat) && Number.isFinite(lon)) {
+                    setCoords({ lat, lon })
+                } else {
+                    setError('Invalid coordinates')
+                }
                 setLoading(false)
             },
             (err) => {

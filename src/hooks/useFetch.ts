@@ -31,9 +31,13 @@ export function useFetch<T>(
         async function fetchData() {
             setLoading(true)
             setError(null)
-
+            
             try {
-                const response = await fetch(url!, { signal: controller.signal })
+                const response = await fetch(url!, { 
+                    signal: AbortSignal.timeout(10000)
+                })
+
+
 
                 if (!response.ok) {
                     throw new Error(`Error ${response.status}: ${response.statusText}`)

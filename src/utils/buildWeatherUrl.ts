@@ -8,6 +8,7 @@ export function buildWeatherUrl(query: WeatherQuery | null): string | null {
     if (query === null) {
         return null
     }
+    if('city' in query && !query.city.trim()) return null
 
     const apiKey = import.meta.env.VITE_OPENWEATHER_API_KEY
 
