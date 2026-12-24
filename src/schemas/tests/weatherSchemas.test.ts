@@ -9,6 +9,7 @@ describe('CurrentWeatherSchema', () => {
             name: 'London',
             dt: 1730649600,
             sys: { country: 'GB', sunrise: 1730612400, sunset: 1730647200 },
+            timezone: 0,
         }
         expect(CurrentWeatherSchema.safeParse(valid).success).toBe(true)
     })
@@ -19,6 +20,7 @@ describe('CurrentWeatherSchema', () => {
             weather: [{ id: 800, main: 'Clear', description: 'clear sky', icon: '01d' }],
             name: 'London',
             dt: 1730649600,
+            timezone: 0,
         }
         expect(CurrentWeatherSchema.safeParse(invalid).success).toBe(false)
     })
@@ -29,6 +31,7 @@ describe('CurrentWeatherSchema', () => {
             weather: [{ id: 800, main: 'clear', description: 'clear sky', icon: '01d' }],
             name: 'London',
             dt: 1730649600,
+            timezone: 0,
         }
         expect(CurrentWeatherSchema.safeParse(valid).success).toBe(true)
     })

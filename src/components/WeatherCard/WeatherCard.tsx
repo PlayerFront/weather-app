@@ -1,4 +1,4 @@
-import type { CurrentWeatherResponse } from "../../types/weather";
+import type { CurrentWeatherResponse } from '../../schemas/weatherSchemas';
 import { formatCountry, formatDate, formatTime } from "../../utils/formatters";
 import { getWeatherLabel } from "../../utils/getWeatherLabel";
 import { WeatherIcon } from "../WeatherIcon/WeatherIcon";
@@ -10,17 +10,19 @@ interface WeatherCardProps {
 }
 
 export function WeatherCard({ data }: WeatherCardProps) {
-    const sunEvent = getSunEvent(data.dt, data.sys.sunrise, data.sys.sunset)
+    const sunEvent = data.sys?.sunrise && data.sys?.sunset
+        ? getSunEvent(data.dt, data.sys.sunrise, data.sys.sunset)
+        : null
+
+    console.log('timezone:', data.timezone);
+    console.log('sunset:', data.sys.sunset);
+    console.log('sunEvent:', sunEvent);
+    console.log('formatted:', formatTime(sunEvent.time, data.timezone));
+
     return (
         <div className="weather-card">
             <button className="weather-card__dropdown">
                 Today
-                <span>
-                    <svg viewBox="0 0 16 9.71423" width="12" height="8" fill="currentColor" className="dropdown-arrow">
-                        <rect width="11.323250" height="2.414738" x="0" y="0" rx="1.207369" transform="matrix(-0.707107,0.707107,-0.707107,-0.707107,16,1.7074)" />
-                        <rect width="11.323250" height="2.414738" x="0" y="0" rx="1.207369" transform="matrix(0.707107,0.707107,0.707107,-0.707107,0,1.7074)" />
-                    </svg>
-                </span>
             </button>
             <div className="weather-card__main">
                 <WeatherIcon main={data.weather[0].main} className="weather-card__icon" />
@@ -45,17 +47,19 @@ export function WeatherCard({ data }: WeatherCardProps) {
                 {data.name}, {formatCountry(data.sys?.country)}
             </p>
             <p className="weather-card__date">
-                {formatDate(data.dt)} 
+                {formatDate(data.dt)}
             </p>
 
             <div className="weather-card__footer-info">
                 <span>Feels like {Math.round(data.main.feels_like)}°</span>
                 <span className="weather-card__separator">|</span>
-                <span>
-                    {sunEvent.label}
-                    {' '}
-                    {formatTime(sunEvent.time)}
-                </span>
+                {sunEvent && (
+                    <span>
+                        {sunEvent.label}
+                        {' '}
+                        {formatTime(sunEvent.time, data.timezone)}
+                    </span>
+                )}
             </div>
         </div>
     )
