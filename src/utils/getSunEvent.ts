@@ -12,9 +12,4 @@ export function getSunEvent(
         return { label: 'Sunrise', time: sunrise };
     }
     return { label: 'Sunset', time: sunset };
-    // if ( currentTime >=  sunrise && currentTime < sunset) {
-    //     return { label: 'Sunset', time: sunset}
-    // }
-
-    // return { label: 'Sunrise', time: sunrise}
 }

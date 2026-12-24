@@ -74,6 +74,7 @@ describe('useFetch', () => {
             name: 'London',
             dt: 1730649600,
             sys: { country: 'GB', sunrise: 1730612400, sunset: 1730647200 },
+            timezone: 0,
         }
 
         vi.stubGlobal('fetch', vi.fn().mockResolvedValue({

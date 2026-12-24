@@ -22,6 +22,7 @@ export const CurrentWeatherSchema = z.object({
         sunrise: z.number().optional(),
         sunset: z.number().optional(),
     }).optional(),
+    timezone: z.number(),
 });
 
 export const ForecastSchema = z.object({
